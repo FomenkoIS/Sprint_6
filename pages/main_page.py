@@ -27,68 +27,10 @@ class MainPage(BasePage):
         self.switch_to_new_window()
         self._wait_for_element(DzenLocator.SEARCH_BUTTON)
 
-    @allure.step('Получение текста первого ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_1(self):
+    @allure.step('Клик по вопросу и получение текста ответа')
+    def get_important_text(self, question_locator, answer_locator):
         
-        self.click_element(MainLocators.QUESTION_1)
-
-        return self.get_text_from_element(MainLocators.ANSWER_1)
-
-
-    @allure.step('Получение текста второго ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_2(self):
-        
-        self.click_element(MainLocators.QUESTION_2)
-        
-        return self.get_text_from_element(MainLocators.ANSWER_2)
-
-    @allure.step('Получение текста третьего ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_3(self):
-        
-        self.click_element(MainLocators.QUESTION_3)
-        
-        return self.get_text_from_element(MainLocators.ANSWER_3)
-
-
-    @allure.step('Получение текста четвертого ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_4(self):
-        
-        self.click_element(MainLocators.QUESTION_4)
-        
-        return self.get_text_from_element(MainLocators.ANSWER_4)
-
-
-
-    @allure.step('Получение текста пятого ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_5(self):
-        
-        self.click_element(MainLocators.QUESTION_5)
-        
-        return self.get_text_from_element(MainLocators.ANSWER_5)
-
-
-    @allure.step('Получение текста шестого ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_6(self):
-        
-        self.click_element(MainLocators.QUESTION_6)
-        
-        return self.get_text_from_element(MainLocators.ANSWER_6)
-
-
-
-    @allure.step('Получение текста седьмого ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_7(self):
-        
-        self.click_element(MainLocators.QUESTION_7)
-        
-        return self.get_text_from_element(MainLocators.ANSWER_7)
-
-
-
-    @allure.step('Получение текста восьмого ответа Выпадающего списка «Вопросы о важном»')
-    def get_important_text_8(self):
-        
-        self.click_element(MainLocators.QUESTION_8)
-        
-        return self.get_text_from_element(MainLocators.ANSWER_8)
+        self.click_element(question_locator)
+    
+        return self.get_text_from_element(answer_locator)
     

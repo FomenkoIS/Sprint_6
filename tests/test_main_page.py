@@ -1,10 +1,22 @@
 import allure
-
+import pytest
 from data import AnswerTextData
 from header_text import HeaderText
 from locators.main_page_locators import MainLocators
 from locators.order_page_locators import OrderLocators
 from url import DZEN_URL, ORDER_URL
+
+
+DATA = [
+    (MainLocators.QUESTION_1, MainLocators.ANSWER_1, AnswerTextData.ANSWER_TEXT_1, 'Цена и оплата'),
+    (MainLocators.QUESTION_2, MainLocators.ANSWER_2, AnswerTextData.ANSWER_TEXT_2, 'Несколько самокатов'),
+    (MainLocators.QUESTION_3, MainLocators.ANSWER_3, AnswerTextData.ANSWER_TEXT_3, 'Расчет аренды'),
+    (MainLocators.QUESTION_4, MainLocators.ANSWER_4, AnswerTextData.ANSWER_TEXT_4, 'Самокат сегодня'),
+    (MainLocators.QUESTION_5, MainLocators.ANSWER_5, AnswerTextData.ANSWER_TEXT_5, 'Продление'),
+    (MainLocators.QUESTION_6, MainLocators.ANSWER_6, AnswerTextData.ANSWER_TEXT_6, 'Зарядка'),
+    (MainLocators.QUESTION_7, MainLocators.ANSWER_7, AnswerTextData.ANSWER_TEXT_7, 'Отмена заказа'),
+    (MainLocators.QUESTION_8, MainLocators.ANSWER_8, AnswerTextData.ANSWER_TEXT_8, 'Жизнь за МКАДом'),
+]
 
 
 @allure.title('Тесты для основной страницы')
@@ -39,72 +51,18 @@ class TestMainPage:
 
         assert DZEN_URL in main_page.url, 'Редирект на сайт Дзена не произошел'
 
-    @allure.title('Тестирование соотвестствия выпадающего текста 1 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_1(self, main_page):
+    @allure.title('Тестирование соответствия выпадающего текста при нажатии на стрелочку выпадающего списка раздела Вопросы о важном')
+    @pytest.mark.parametrize("question, answer, expected_text, test_id", DATA,
+                         ids=['Вопрос 1: Цена и оплата', 'Вопрос 2: Несколько самокатов', 
+                              'Вопрос 3: Расчет аренды', 'Вопрос 4: Самокат сегодня',
+                              'Вопрос 5: Продление', 'Вопрос 6: Зарядка',
+                              'Вопрос 7: Отмена заказа', 'Вопрос 8: Жизнь за МКАДом'])
+    
+    def test_check_important_text(self, main_page, question, answer, expected_text, test_id):
 
         main_page.open()
-        main_page.scroll_to_element(MainLocators.QUESTION_1)
 
-        assert main_page.get_important_text_1() == AnswerTextData.ANSWER_TEXT_1, "Текст не совпадает"
-
-
-    @allure.title('Тестирование соотвестствия выпадающего текста 2 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_2(self, main_page):
-
-        main_page.open() 
-        main_page.scroll_to_element(MainLocators.QUESTION_2)
-
-        assert main_page.get_important_text_2() == AnswerTextData.ANSWER_TEXT_2, "Текст не совпадает"
-
-    @allure.title('Тестирование соотвестствия выпадающего текста 3 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_3(self, main_page):
-
-        main_page.open() 
-        main_page.scroll_to_element(MainLocators.QUESTION_3)
-
-        assert main_page.get_important_text_3() == AnswerTextData.ANSWER_TEXT_3, "Текст не совпадает"
-
-
-    @allure.title('Тестирование соотвестствия выпадающего текста 4 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_4(self, main_page):
+        main_page.scroll_to_element(question)
+        actual_text = main_page.get_important_text(question, answer)
         
-        main_page.open()
-        main_page.scroll_to_element(MainLocators.QUESTION_4)
-
-        assert main_page.get_important_text_4() == AnswerTextData.ANSWER_TEXT_4, "Текст не совпадает"
-
-
-    @allure.title('Тестирование соотвестствия выпадающего текста 5 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_5(self, main_page):
-        
-        main_page.open()
-        main_page.scroll_to_element(MainLocators.QUESTION_5)
-
-        assert main_page.get_important_text_5() == AnswerTextData.ANSWER_TEXT_5, "Текст не совпадает"
-
-
-    @allure.title('Тестирование соотвестствия выпадающего текста 6 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_6(self, main_page):
-        
-        main_page.open()
-        main_page.scroll_to_element(MainLocators.QUESTION_6)
-
-        assert main_page.get_important_text_6() == AnswerTextData.ANSWER_TEXT_6, "Текст не совпадает"
-
-
-    @allure.title('Тестирование соотвестствия выпадающего текста 7 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_7(self, main_page):
-        
-        main_page.open()
-        main_page.scroll_to_element(MainLocators.QUESTION_7)
-
-        assert main_page.get_important_text_7() == AnswerTextData.ANSWER_TEXT_7, "Текст не совпадает"
-
-
-    @allure.title('Тестирование соотвестствия выпадающего текста 8 когда нажимаешь на стрелочку выпадающего списка раздела Вопросы о важном') 
-    def test_check_important_text_8(self, main_page):
-        
-        main_page.open()
-        main_page.scroll_to_element(MainLocators.QUESTION_8)
-
-        assert main_page.get_important_text_8() == AnswerTextData.ANSWER_TEXT_8, "Текст не совпадает"
+        assert actual_text == expected_text, 'Текст не совпадает'
