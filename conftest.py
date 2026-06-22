@@ -20,17 +20,11 @@ def driver():
 @pytest.fixture
 def main_page(driver):
 
-    page = MainPage(driver)
-    page.open()
-
-    return page
+    return MainPage(driver)
 
 
 @pytest.fixture
 def order_page(driver):
-
-    page = OrderPage(driver)
-    page.open()
     
-    return page
+    return OrderPage(driver)
 

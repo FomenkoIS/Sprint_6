@@ -17,6 +17,7 @@ class TestOrderPage:
     @pytest.mark.parametrize("name, surname, adress, phone", TEST_DATA)
     def test_order_success(self, main_page, order_page, name, surname, adress, phone):
 
+        main_page.open()
         main_page.click_top_order_button()
 
         order_page._wait_for_element(OrderLocators.ORDER_PAGE_HEADER_1)
@@ -41,6 +42,7 @@ class TestOrderPage:
     @allure.description('Переход на главную страницу со страницы оформления заказа при нажатии на логотип Самоката')
     def test_click_scooter_logo(self, order_page, main_page):
 
+        order_page.open()
         order_page.click_element(MainLocators.LOGO_SCOOTER)
 
         main_header = main_page._wait_for_element(MainLocators.MAIN_HEADER)
