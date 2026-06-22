@@ -54,6 +54,7 @@ class OrderPage(BasePage):
 
     @allure.step('Получение текста заголовка формы 3')
     def get_text_from_order(self):  
+        
         return self._wait_for_element(OrderLocators.ORDER_PAGE_HEADER_3).text()
 
     @allure.step('Получение текста заголовка формы 1')
@@ -64,7 +65,5 @@ class OrderPage(BasePage):
 
     @allure.step('Получение текста заголовка формы 4')
     def get_text_from_header_4(self):
-
-        self._wait_for_element(OrderLocators.ORDER_PAGE_HEADER_4)
 
         return self.get_text_from_element(OrderLocators.ORDER_PAGE_HEADER_4)
